@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
 <meta name="description" content="Rahul Sureddi — Data Analyst with Google Maps Operations and geospatial data-quality experience. SQL, Power BI, Excel and Python projects in automotive and e-commerce analytics, plus manual, API and Playwright automation testing projects.">
 <link rel="icon" href="data:,">
 <title>Rahul Sureddi — Data Analyst</title>
@@ -464,9 +465,310 @@ h2.sec-title{text-shadow:var(--title-shadow)}
   .reveal{transform:none}
   .cube,.bars,.ring,.dots{animation:none!important}
 }
+
+/* ============================================================
+   IMMERSIVE F1 LAYER — asphalt, racing red, telemetry.
+   Original design: start lights, circuit progress, HUD,
+   chequered details, generic open-wheel car silhouette.
+   ============================================================ */
+:root{
+  --bg:#07080a; --surface:#101216; --surface2:#171a20;
+  --ink:#f5f7fa; --muted:#b6bfcb; --faint:#8d97a6;
+  --line:#262b34; --line2:#39414e;
+  --navy:#0b0c0f; --navy2:#15181f;
+  --accent:#e10600; --accent-ink:#ffffff; --accent-soft:#2a0d0c;
+  --teal:#2fd48c; --amber:#ff5a4e; --amber-soft:#2a0d0c;
+  --shadow:0 24px 54px rgba(0,0,0,.55);
+  --radius:14px;
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 3px 0 rgba(225,6,0,.85),0 3px 0 rgba(0,0,0,.5),0 16px 34px -12px rgba(0,0,0,.65),0 40px 80px -32px rgba(0,0,0,.8);
+  --card-shadow-hover:inset 0 1px 0 rgba(255,255,255,.12),inset 0 3px 0 #ff2a1f,0 5px 0 rgba(0,0,0,.5),0 26px 48px -14px rgba(0,0,0,.75),0 56px 100px -36px rgba(225,6,0,.28);
+  --chip-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 rgba(0,0,0,.55),0 6px 12px -6px rgba(0,0,0,.7);
+  --title-shadow:0 2px 0 rgba(0,0,0,.7),0 14px 34px rgba(0,0,0,.65);
+  --checker:repeating-conic-gradient(#f5f7fa 0% 25%,#0b0c0f 0% 50%) 0 0/16px 16px;
+}
+body{background:
+  radial-gradient(900px 480px at 85% -5%,rgba(225,6,0,.14),transparent 60%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.014) 0 2px,transparent 2px 7px),
+  var(--bg)}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:1180px}
+
+/* ---- intro: start lights ---- */
+#intro{position:fixed;inset:0;z-index:300;background:
+  radial-gradient(760px 420px at 50% 18%,rgba(225,6,0,.2),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.016) 0 2px,transparent 2px 7px),#050607;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  text-align:center;padding:24px;cursor:pointer;
+  animation:intro-failsafe .5s ease 1.9s forwards}
+#intro.done{animation:none;transform:translateY(-101%);transition:transform .55s cubic-bezier(.7,0,.25,1);pointer-events:none}
+@keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:16px;background:var(--checker);opacity:.9}
+#intro::before{top:0}#intro::after{bottom:0}
+.intro-kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#ff8a80;margin:0}
+.intro-name{font-family:Sora,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;
+  font-size:clamp(40px,9vw,96px);line-height:.92;margin:0;color:#fff;transform:skewX(-6deg);
+  text-shadow:0 3px 0 rgba(225,6,0,.55),0 24px 54px rgba(0,0,0,.7)}
+.intro-name span{color:transparent;-webkit-text-stroke:2px #f5f7fa}
+.gantry{display:flex;gap:14px;background:#101216;border:1px solid #2b313c;border-radius:16px;padding:16px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.6)}
+.gantry i{width:34px;height:34px;border-radius:50%;background:#23262d;border:2px solid #343a45}
+.gantry i.on{background:#e10600;border-color:#ff6b61;box-shadow:0 0 22px rgba(225,6,0,.9),0 0 54px rgba(225,6,0,.45)}
+.gantry i.go{background:#19c86b;border-color:#5eeaa0;box-shadow:0 0 22px rgba(25,200,107,.9),0 0 54px rgba(25,200,107,.45)}
+.intro-row{display:flex;align-items:center;gap:18px;font-family:"IBM Plex Mono",monospace}
+.intro-count{font-size:30px;font-weight:600;color:#fff;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.intro-bar{width:min(300px,52vw);height:6px;border-radius:99px;background:#23262d;overflow:hidden}
+.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8f0400,#e10600,#ff5a4e)}
+.intro-skip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#8d97a6;margin:0}
+@media(max-width:560px){.gantry{gap:10px;padding:13px 15px}.gantry i{width:27px;height:27px}}
+
+/* ---- scroll progress + circuit ---- */
+#race-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:210;
+  background:linear-gradient(90deg,#8f0400,#e10600,#ff7a6e);box-shadow:0 0 14px rgba(225,6,0,.75)}
+#circuit{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;width:74px;pointer-events:none;opacity:.92}
+#circuit .track-base{fill:none;stroke:#2b313c;stroke-width:5;stroke-linecap:round}
+#circuit .track-line{fill:none;stroke:#e10600;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(225,6,0,.8))}
+#circuit .car-dot{fill:#fff;stroke:#e10600;stroke-width:3}
+#circuit text{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;fill:#8d97a6}
+@media(max-width:1240px){#circuit{display:none}}
+
+/* ---- telemetry HUD ---- */
+#hud{position:fixed;left:16px;z-index:60;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(10,11,14,.82);border:1px solid #2b313c;border-radius:12px;backdrop-filter:blur(8px);
+  padding:10px 14px;font-family:"IBM Plex Mono",monospace;color:#f5f7fa;
+  box-shadow:inset 0 3px 0 rgba(225,6,0,.85),0 18px 38px rgba(0,0,0,.55)}
+#hud .hud-top{display:flex;align-items:baseline;gap:8px}
+#hud-speed{font-size:27px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+#hud .unit{font-size:10.5px;letter-spacing:.16em;color:#8d97a6}
+#hud-gear{margin-left:auto;font-size:19px;font-weight:600;color:#ff5a4e}
+#hud .hud-sub{display:flex;gap:14px;margin-top:6px;font-size:10.5px;letter-spacing:.12em;color:#aeb8c6;text-transform:uppercase}
+#hud-rpmbar{height:5px;border-radius:99px;background:#23262d;margin-top:8px;overflow:hidden;width:172px}
+#hud-rpmbar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#19c86b,#ffb454 62%,#e10600)}
+#hud.show{opacity:1;transform:none}
+@media(max-width:760px){#hud{display:none}}
+
+/* ---- nav ---- */
+nav{background:rgba(7,8,10,.86);border-bottom:1px solid #23272f;box-shadow:0 14px 34px -18px rgba(0,0,0,.85)}
+.monogram{background:linear-gradient(145deg,#ff2a1f,#e10600 58%,#8f0400);color:#fff;border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 0 rgba(90,3,0,.8),0 12px 20px -8px rgba(225,6,0,.65)}
+.brand small{color:#ff8a80}
+.nav-links a{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.nav-links a:hover{color:#fff;background:#171a20}
+.nav-cta{background:linear-gradient(180deg,#ff2a1f,#c90500);color:#fff;border-radius:9px;transform:skewX(-8deg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #6d0300,0 14px 26px -10px rgba(225,6,0,.7)}
+.nav-cta:hover{transform:skewX(-8deg) translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 0 #6d0300,0 18px 30px -10px rgba(225,6,0,.75)}
+.nav-cta:active{transform:skewX(-8deg) translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #6d0300}
+.sound-btn{background:transparent;border:1px solid #39414e;color:var(--muted);font-family:"IBM Plex Mono",monospace;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 13px;border-radius:9px;min-height:40px}
+.sound-btn:hover{color:#fff;border-color:#5a6474}
+.sound-btn[aria-pressed="true"]{color:#fff;border-color:var(--accent);background:rgba(225,6,0,.16)}
+@media(max-width:560px){.sound-btn .sound-word{display:none}.sound-btn{padding:9px 11px}}
+
+/* ---- hero ---- */
+.hero{background:
+  radial-gradient(880px 460px at 88% -12%,rgba(225,6,0,.34),transparent 62%),
+  radial-gradient(640px 420px at -8% 30%,rgba(225,6,0,.12),transparent 60%),
+  linear-gradient(165deg,#0d0e12 0%,#07080a 58%,#120607 100%)}
+.hero::after{background:
+  repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 64px),
+  radial-gradient(560px 300px at 88% -10%,rgba(255,90,78,.2),transparent 65%)}
+.hero::before{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(0deg,rgba(255,90,78,.15) 0 1px,transparent 1px 56px)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-in{min-height:calc(100svh - 62px);align-content:center;padding:38px 22px 172px}
+.avail{max-width:100%;color:#ffd9d5;border-color:rgba(255,90,78,.5);background:rgba(225,6,0,.12)}
+.avail i{background:#19c86b;box-shadow:0 0 0 4px rgba(25,200,107,.22)}
+h1{font-size:clamp(54px,9vw,112px);line-height:.9;text-transform:uppercase;transform:skewX(-6deg);transform-origin:left center;
+  text-shadow:0 3px 0 rgba(225,6,0,.5),0 6px 0 rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.65)}
+.role{font-size:clamp(28px,4.6vw,48px);text-transform:uppercase;letter-spacing:.01em;transform:skewX(-6deg);transform-origin:left center;
+  color:transparent;-webkit-text-stroke:2px #ff5a4e;text-shadow:none;margin-bottom:22px}
+.lede{color:#d6dde7}.lede strong{color:#fff}
+.hero-email{color:#aeb8c6}
+.hero-tags span{color:#e8edf3;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);text-transform:uppercase;letter-spacing:.07em}
+.btn{border-radius:9px;transform:skewX(-8deg)}
+.btn>*{transform:skewX(8deg)}
+.btn-solid{background:#fff;color:#0b0c0f;box-shadow:inset 0 1px 0 #fff,0 5px 0 #9aa3b0,0 18px 34px -12px rgba(0,0,0,.7)}
+.btn-solid:hover{transform:skewX(-8deg) translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 7px 0 #9aa3b0,0 24px 40px -14px rgba(0,0,0,.75)}
+.btn-solid:active{transform:skewX(-8deg) translateY(3px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #9aa3b0}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.32)}
+.btn-ghost:hover{transform:skewX(-8deg) translateY(-2px);background:rgba(225,6,0,.18);border-color:rgba(255,90,78,.65)}
+.btn-ghost:active{transform:skewX(-8deg) translateY(3px)}
+.snapshot{background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 55%,rgba(225,6,0,.12));
+  border-color:rgba(255,255,255,.22);border-radius:14px}
+.snapshot h2{color:#ff8a80}
+.snapshot{padding:20px 22px}
+.snap-row{padding:11px 0}
+.snap-row .num{font-size:26px}
+.snap-row{border-bottom-color:rgba(255,255,255,.13)}
+.snap-row .num small{color:#ff8a80}
+.snap-row .lab{color:#c3ccd8}.snap-note{color:#9aa6b5}
+.px-ring,.px-dots{display:none}
+.cube i{background:rgba(225,6,0,.12);border-color:rgba(255,122,110,.55);box-shadow:inset 0 0 22px rgba(225,6,0,.2)}
+.cube i:nth-child(2),.cube i:nth-child(4){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+.bars i{box-shadow:7px -7px 0 rgba(0,0,0,.6),14px 14px 24px rgba(0,0,0,.5)}
+.bars i:nth-child(1){background:linear-gradient(180deg,#5a6474,#39414e)}
+.bars i:nth-child(2){background:linear-gradient(180deg,#f5f7fa,#aeb8c6)}
+.bars i:nth-child(3){background:linear-gradient(180deg,#ff5a4e,#c90500)}
+.hero-car{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:1;width:min(800px,96%);pointer-events:none;
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.65))}
+.hero-car svg{width:100%;height:auto;display:block}
+.car-vibrate{animation:car-idle 2.6s ease-in-out infinite}
+@keyframes car-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.scroll-cue{position:absolute;right:22px;bottom:26px;z-index:2;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.3em;text-transform:uppercase;color:#aeb8c6;writing-mode:vertical-rl}
+.scroll-cue::after{content:"";display:block;width:1px;height:52px;margin:12px auto 0;
+  background:linear-gradient(#e10600,transparent);animation:cue-drop 1.8s ease-in-out infinite}
+@keyframes cue-drop{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+@media(max-width:900px){
+  .hero-in{min-height:0;padding:44px 22px 150px}
+  .snapshot{margin-bottom:0}
+  .hero-car{width:min(640px,98%);bottom:2px}
+  .scroll-cue{display:none}
+}
+@media(max-width:560px){
+  .hero-in{padding:38px 16px 118px}
+  h1{font-size:clamp(48px,14.5vw,70px);margin-left:9px}
+  .role{margin-left:9px}
+  .hero-btns{padding:0 7px}
+  .role{-webkit-text-stroke-width:1.5px}
+}
+
+/* ---- marquee ---- */
+.marquee-clip{overflow:hidden;padding:18px 0;margin:-18px 0}
+.marquee{overflow:hidden;background:#e10600;color:#fff;transform:rotate(-1.1deg) scale(1.02);
+  border-top:3px solid #0b0c0f;border-bottom:3px solid #0b0c0f;box-shadow:0 22px 44px -18px rgba(225,6,0,.55)}
+.marquee-track{display:flex;width:max-content;animation:marquee-move 24s linear infinite}
+.marquee span{font-family:Sora,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(19px,3vw,30px);padding:12px 0;white-space:nowrap;transform:skewX(-6deg)}
+.marquee b{color:#0b0c0f;font-weight:800}
+@keyframes marquee-move{to{transform:translateX(-50%)}}
+.marquee.dark{background:#0b0c0f;border-color:#262b34;transform:rotate(1deg) scale(1.02);box-shadow:none}
+.marquee.dark span{color:#f5f7fa}.marquee.dark b{color:#e10600}
+
+/* ---- sections ---- */
+section{padding-top:88px}
+.sec-num{background:linear-gradient(145deg,#ff2a1f,#c90500 65%,#8f0400);color:#fff;border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 0 #6d0300,0 16px 28px -10px rgba(225,6,0,.65)}
+h2.sec-title{font-size:clamp(38px,6vw,64px);text-transform:uppercase;line-height:.98;transform:skewX(-5deg);transform-origin:left center}
+.sector-tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:#ff8a80;border:1px solid rgba(255,90,78,.45);background:rgba(225,6,0,.1);padding:7px 13px;border-radius:999px}
+.sec-sub{color:var(--muted)}
+.sec-sub a{color:#ff8a80!important}
+
+/* ---- cards ---- */
+.project,.test-card{border-radius:16px;position:relative}
+.project::before,.test-card::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;z-index:4;
+  background:var(--checker);opacity:.95;border-radius:16px 16px 0 0}
+.proj-media,.test-media{background:#0d0f13;border-bottom-color:var(--line)}
+.test-media img{background:#fff}
+.test-media figcaption{background:var(--surface);color:var(--faint)}
+.shot-tabs{background:var(--surface)}
+.shot-tabs button{border-color:var(--line2);color:var(--muted)}
+.shot-tabs button:hover{color:#fff}
+.shot-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.flag{background:rgba(225,6,0,.16);color:#ff8a80}
+.tool{background:#1a1e26;color:#d6dde7}
+.project h3{font-size:clamp(26px,4vw,36px);text-transform:uppercase;letter-spacing:-.01em}
+.test-body h3{text-transform:uppercase;letter-spacing:-.005em}
+.proj-lede,.test-lede{color:var(--muted)}
+.kpi,.test-stats div{background:linear-gradient(180deg,#15181f,#0f1116)}
+.kpi b,.test-stats b{color:#fff}
+.kpi span,.test-stats span{color:var(--faint)}
+.findings li{border-bottom-color:var(--line)}
+.findings li::before{background:var(--accent);border-radius:2px;transform:skewX(-14deg)}
+.findings.q li::before{background:#f5f7fa;border-radius:2px}
+.proj-cols h4{color:#ff8a80}
+.proj-foot{border-top-color:var(--line)}
+.repo-link{background:#1a1e26;color:#fff;border:1px solid var(--line2);border-radius:9px;transform:skewX(-8deg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 5px 0 rgba(0,0,0,.65),0 16px 30px -12px rgba(0,0,0,.7)}
+.repo-link:hover{transform:skewX(-8deg) translateY(-2px)}
+.repo-link:active{transform:skewX(-8deg) translateY(3px)}
+.repo-link.gh-btn{background:linear-gradient(180deg,#ff2a1f,#c90500);color:#fff;border-color:rgba(255,122,110,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 0 #6d0300,0 18px 34px -12px rgba(225,6,0,.65)}
+.repo-link.gh-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 0 #6d0300,0 24px 40px -14px rgba(225,6,0,.7)}
+.repo-link.gh-btn:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #6d0300}
+.flow-step{border-radius:12px}
+.flow-step .n{background:rgba(225,6,0,.16);color:#ff8a80}
+.flow-step p{color:var(--muted)}
+.test-panel{background:linear-gradient(155deg,#15181f,#0b0c0f 68%,#200605)}
+.test-panel .panel-lab{color:#ff8a80}
+.result-nums .pass b{color:#2fd48c}.result-nums .fail b{color:#ffb454}
+.result-bar .rp{background:linear-gradient(180deg,#3fe39a,#17a862)}
+.result-bar .rf{background:linear-gradient(180deg,#ffb454,#d97c22)}
+.test-all{border-radius:14px}
+.test-all p{color:var(--muted)}
+.skill-card,.panel{border-radius:14px}
+.skill-ico{background:linear-gradient(145deg,#2a0d0c,#171a20);color:#ff8a80;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.6),0 12px 20px -8px rgba(0,0,0,.7)}
+.skill-card .where{color:#2fd48c}
+.skill-card p,.exp-context,.panel p.note{color:var(--muted)}
+.chips span{background:#171a20;border-color:var(--line);color:#e8edf3}
+.exp-head .org{color:#ff8a80}
+.dates{background:#171a20;border-color:var(--line);color:var(--muted)}
+.exp-list li{border-bottom-color:var(--line)}
+.exp-list li::before{background:var(--accent);border-radius:2px;transform:skewX(-14deg)}
+.domain-list{border-top-color:var(--line)}
+.domain-list li span:first-child{color:var(--muted)}
+
+/* ---- pit stop contact ---- */
+.contact{background:
+  radial-gradient(560px 300px at 92% -18%,rgba(225,6,0,.42),transparent 64%),
+  linear-gradient(155deg,#15181f,#0b0c0f 62%,#1c0505);
+  border:1px solid #2b313c;border-radius:18px}
+.contact::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:var(--checker);z-index:2}
+.contact::after{background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 64px)}
+.pit-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:#ff8a80;border:1px solid rgba(255,90,78,.5);background:rgba(225,6,0,.12);
+  padding:8px 14px;border-radius:999px;margin:10px 0 20px}
+.contact h2{text-transform:uppercase;font-size:clamp(32px,5.4vw,54px);transform:skewX(-5deg);transform-origin:left center}
+.contact p{color:#c3ccd8}
+.copy-row{border-top-color:rgba(255,255,255,.18)}
+footer{color:var(--faint)}
+footer a{color:var(--muted)}footer a:hover{color:#fff}
+.toast{background:#15181f;color:#fff;border:1px solid rgba(255,90,78,.55)}
+.reveal{transform:perspective(1100px) translateY(34px) rotateX(4deg)}
+.reveal.in{transform:none}
+@media(max-width:560px){
+  section{padding-top:62px}
+  .contact{border-radius:16px}
+  .marquee{transform:rotate(-1.4deg) scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none}
+  .marquee-track,.car-vibrate,.scroll-cue::after{animation:none!important}
+  .reveal{transform:none}
+  h1,.role,h2.sec-title,.contact h2{transform:none}
+}
 </style>
 </head>
 <body>
+
+<div id="intro" aria-hidden="true">
+  <p class="intro-kicker">Formation lap complete</p>
+  <p class="intro-name">Rahul <span>Sureddi</span></p>
+  <div class="gantry" id="gantry"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-row">
+    <span class="intro-count" id="intro-count">0%</span>
+    <span class="intro-bar"><i id="intro-fill"></i></span>
+  </div>
+  <p class="intro-skip">Lights out in a moment — tap to skip</p>
+</div>
+
+<div id="race-progress" aria-hidden="true"></div>
+
+<svg id="circuit" viewBox="0 0 80 240" aria-hidden="true">
+  <path class="track-base" id="circuit-base" d="M40 14 C64 14 70 34 62 50 C55 64 68 76 66 96 C64 118 44 122 40 140 C36 158 52 168 50 188 C48 210 30 226 18 214 C6 202 14 182 12 160 C10 136 24 124 20 102 C16 80 8 62 18 44 C26 30 28 14 40 14 Z"/>
+  <path class="track-line" id="circuit-line" d="M40 14 C64 14 70 34 62 50 C55 64 68 76 66 96 C64 118 44 122 40 140 C36 158 52 168 50 188 C48 210 30 226 18 214 C6 202 14 182 12 160 C10 136 24 124 20 102 C16 80 8 62 18 44 C26 30 28 14 40 14 Z"/>
+  <circle class="car-dot" id="circuit-dot" r="5" cx="40" cy="14"/>
+  <text x="40" y="238" text-anchor="middle">LAP</text>
+</svg>
+
+<div id="hud" aria-hidden="true">
+  <div class="hud-top"><span id="hud-speed">0</span><span class="unit">KM/H</span><span id="hud-gear">N</span></div>
+  <div id="hud-rpmbar"><i id="hud-rpmfill"></i></div>
+  <div class="hud-sub"><span id="hud-rpm">1,200 RPM</span><span id="hud-sector">Grid</span></div>
+</div>
 
 <nav aria-label="Portfolio">
   <div class="wrap nav-in">
@@ -478,11 +780,13 @@ h2.sec-title{text-shadow:var(--title-shadow)}
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="sound-btn" type="button" id="sound-toggle" aria-pressed="false" aria-label="Toggle engine sound"><span aria-hidden="true">♪</span> <span class="sound-word" id="sound-word">Sound off</span></button>
     <a class="nav-cta" href="mailto:rahulsureddi@gmail.com?subject=Hello%20Rahul" target="_blank" rel="noopener">Email me</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-scene" aria-hidden="true">
     <div class="px px-ring" data-depth="8"><div class="ring"></div></div>
     <div class="px px-dots" data-depth="18"><div class="dots"></div></div>
@@ -516,13 +820,97 @@ h2.sec-title{text-shadow:var(--title-shadow)}
       <p class="snap-note">Every number on this page comes from the dashboards and repositories linked below — open them and check the work.</p>
     </aside>
   </div>
+
+  <div class="hero-car" aria-hidden="true">
+    <svg class="car-vibrate" viewBox="0 0 920 264" role="img" aria-label="">
+      <defs>
+        <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff3b2f"/><stop offset=".55" stop-color="#c90500"/><stop offset="1" stop-color="#6d0300"/>
+        </linearGradient>
+        <linearGradient id="carDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b313c"/><stop offset="1" stop-color="#0b0c0f"/>
+        </linearGradient>
+      </defs>
+      <!-- speed lines -->
+      <g stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round">
+        <path d="M6 96 H120"/><path d="M22 132 H150"/><path d="M2 168 H104"/>
+      </g>
+      <g stroke="rgba(225,6,0,.65)" stroke-width="3" stroke-linecap="round">
+        <path d="M34 114 H168"/><path d="M14 150 H132"/>
+      </g>
+      <!-- rear wing -->
+      <path d="M52 34 L172 20 L182 46 L62 60 Z" fill="url(#carDark)" stroke="#ff5a4e" stroke-width="2"/>
+      <path d="M66 66 L168 56 L172 76 L72 86 Z" fill="#15181f" stroke="#39414e" stroke-width="2"/>
+      <rect x="58" y="26" width="13" height="118" rx="4" fill="#0b0c0f" stroke="#ff5a4e" stroke-width="2"/>
+      <path d="M96 84 L150 150 L118 158 L82 96 Z" fill="url(#carDark)"/>
+      <!-- shark fin + airbox -->
+      <path d="M452 66 C360 72 258 104 186 156 L452 124 Z" fill="url(#carBody)" opacity=".92"/>
+      <path d="M420 122 L446 58 L502 58 L528 120 Z" fill="url(#carDark)" stroke="#39414e" stroke-width="2"/>
+      <ellipse cx="474" cy="66" rx="24" ry="10" fill="#050607" stroke="#ff5a4e" stroke-width="2"/>
+      <text x="330" y="112" font-family="Sora,sans-serif" font-size="30" font-weight="800" fill="#ffffff" transform="skewX(-8)">RS</text>
+      <!-- main body -->
+      <path d="M158 206 C176 158 262 132 372 120 L486 110 C566 104 650 128 728 152 L852 182 C874 187 872 206 848 208 L792 210 A66 66 0 0 0 664 210 L268 212 A70 70 0 0 0 158 206 Z" fill="url(#carBody)"/>
+      <path d="M372 120 L486 110 C566 104 650 128 728 152 L852 182 L840 190 C700 150 560 126 420 132 L250 146 C290 132 330 124 372 120 Z" fill="rgba(255,255,255,.22)"/>
+      <!-- sidepod + floor -->
+      <path d="M300 168 L560 158 L620 196 L340 204 Z" fill="#0b0c0f" opacity=".55"/>
+      <path d="M120 216 L852 212 L884 230 L150 234 Z" fill="url(#carDark)" stroke="#39414e" stroke-width="2"/>
+      <!-- cockpit + halo -->
+      <ellipse cx="512" cy="116" rx="74" ry="17" fill="#050607"/>
+      <path d="M444 122 C472 82 556 82 586 122" fill="none" stroke="#f5f7fa" stroke-width="11" stroke-linecap="round"/>
+      <path d="M516 94 L516 122" stroke="#f5f7fa" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="512" cy="108" r="17" fill="#f5f7fa"/>
+      <path d="M496 104 A17 17 0 0 1 528 104 L528 110 L496 110 Z" fill="#e10600"/>
+      <!-- nose stripe -->
+      <path d="M586 122 C680 136 780 164 852 184 L846 194 C756 168 664 142 580 132 Z" fill="#f5f7fa" opacity=".9"/>
+      <!-- front wing -->
+      <path d="M776 208 L902 198 L908 220 L786 228 Z" fill="url(#carDark)" stroke="#ff5a4e" stroke-width="2"/>
+      <rect x="886" y="182" width="12" height="44" rx="4" fill="#0b0c0f" stroke="#ff5a4e" stroke-width="2"/>
+      <!-- suspension -->
+      <g stroke="#39414e" stroke-width="6" stroke-linecap="round">
+        <path d="M640 168 L722 196"/><path d="M648 196 L722 204"/>
+        <path d="M300 164 L216 196"/><path d="M306 196 L216 204"/>
+      </g>
+      <!-- wheels -->
+      <g>
+        <circle cx="214" cy="198" r="60" fill="#08090b" stroke="#262b34" stroke-width="10"/>
+        <circle cx="214" cy="198" r="34" fill="#15181f" stroke="#e10600" stroke-width="5"/>
+        <circle cx="214" cy="198" r="10" fill="#f5f7fa"/>
+        <g stroke="#8d97a6" stroke-width="6" stroke-linecap="round">
+          <path d="M214 170 V226"/><path d="M186 198 H242"/><path d="M194 178 L234 218"/><path d="M234 178 L194 218"/>
+        </g>
+      </g>
+      <g>
+        <circle cx="728" cy="200" r="54" fill="#08090b" stroke="#262b34" stroke-width="10"/>
+        <circle cx="728" cy="200" r="30" fill="#15181f" stroke="#e10600" stroke-width="5"/>
+        <circle cx="728" cy="200" r="9" fill="#f5f7fa"/>
+        <g stroke="#8d97a6" stroke-width="6" stroke-linecap="round">
+          <path d="M728 176 V224"/><path d="M704 200 H752"/><path d="M711 183 L745 217"/><path d="M745 183 L711 217"/>
+        </g>
+      </g>
+      <!-- kerb -->
+      <g>
+        <rect x="60" y="244" width="100" height="10" fill="#e10600"/><rect x="160" y="244" width="100" height="10" fill="#f5f7fa"/>
+        <rect x="260" y="244" width="100" height="10" fill="#e10600"/><rect x="360" y="244" width="100" height="10" fill="#f5f7fa"/>
+        <rect x="460" y="244" width="100" height="10" fill="#e10600"/><rect x="560" y="244" width="100" height="10" fill="#f5f7fa"/>
+        <rect x="660" y="244" width="100" height="10" fill="#e10600"/><rect x="760" y="244" width="100" height="10" fill="#f5f7fa"/>
+      </g>
+    </svg>
+  </div>
+  <p class="scroll-cue" aria-hidden="true">Scroll — Sector 1 ahead</p>
 </header>
+
+<div class="marquee-clip" aria-hidden="true"><div class="marquee">
+  <div class="marquee-track">
+    <span>SQL <b>◆</b> Power BI <b>◆</b> Excel <b>◆</b> Python <b>◆</b> Manual Testing <b>◆</b> API Testing <b>◆</b> Playwright <b>◆</b> Data Quality <b>◆</b>&nbsp;</span>
+    <span>SQL <b>◆</b> Power BI <b>◆</b> Excel <b>◆</b> Python <b>◆</b> Manual Testing <b>◆</b> API Testing <b>◆</b> Playwright <b>◆</b> Data Quality <b>◆</b>&nbsp;</span>
+  </div>
+</div></div>
 
 <main class="wrap">
 
   <!-- ============ PROJECTS ============ -->
   <section id="projects">
-    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Featured projects</h2></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Featured projects</h2><span class="sector-tag">Sector 1 · Data projects</span></div>
     <p class="sec-sub">Two complete analyses — from raw data and SQL queries to Power BI dashboards and business recommendations. Tap any dashboard to enlarge it.</p>
 
     <!-- Project 1 -->
@@ -647,7 +1035,7 @@ h2.sec-title{text-shadow:var(--title-shadow)}
 
   <!-- ============ TESTING PROJECTS ============ -->
   <section id="testing">
-    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Testing projects</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Testing projects</h2><span class="sector-tag">Sector 2 · Testing</span></div>
     <p class="sec-sub">Four projects covering the full testing craft — manual test design, live API testing, a Playwright automation framework, and data testing on real Formula 1 telemetry. Each one links to its folder in the <a href="https://github.com/srahulchowdary/testing-projects" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">testing-projects</a> repository, with the cases, reports and code behind every number. Tap any chart to enlarge it.</p>
 
     <div class="test-grid">
@@ -801,7 +1189,7 @@ h2.sec-title{text-shadow:var(--title-shadow)}
 
   <!-- ============ SKILLS ============ -->
   <section id="skills">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Skills, applied</h2></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Skills, applied</h2><span class="sector-tag">Sector 3 · Skills</span></div>
     <p class="sec-sub">Not a keyword list — each skill below is tied to work you can open and inspect above, from the analytics dashboards to the testing repository, or to my operations experience.</p>
 
     <div class="skills-grid">
@@ -851,7 +1239,7 @@ h2.sec-title{text-shadow:var(--title-shadow)}
 
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experience &amp; education</h2></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experience &amp; education</h2><span class="sector-tag">Final sector · Experience</span></div>
     <p class="sec-sub">Two years inside Google Maps Operations taught me the part of analytics most people skip: whether the data can be trusted at all.</p>
 
     <div class="two-col">
@@ -889,6 +1277,15 @@ h2.sec-title{text-shadow:var(--title-shadow)}
     </div>
   </section>
 
+</main>
+<div class="marquee-clip" aria-hidden="true"><div class="marquee dark">
+  <div class="marquee-track">
+    <span>Final lap <b>◆</b> Pit stop ahead <b>◆</b> Open to Data Analyst &amp; Testing roles <b>◆</b> Email in the pit lane <b>◆</b>&nbsp;</span>
+    <span>Final lap <b>◆</b> Pit stop ahead <b>◆</b> Open to Data Analyst &amp; Testing roles <b>◆</b> Email in the pit lane <b>◆</b>&nbsp;</span>
+  </div>
+</div></div>
+<main class="wrap">
+
   <!-- ============ CONTACT ============ -->
   <section id="contact" style="padding-top:8px">
     <div class="contact reveal">
@@ -896,6 +1293,7 @@ h2.sec-title{text-shadow:var(--title-shadow)}
         <div class="px px-ring"><div class="ring"></div></div>
         <div class="px px-cube"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
+      <span class="pit-tag">Pit stop · Final lap — contact</span>
       <h2>Looking for a data analyst who checks the data before charting it?</h2>
       <p>I'm open to Data Analyst and Data Quality / Testing roles where SQL, Power BI, operational data and rigorous testing meet. The fastest way to reach me is email — or connect on LinkedIn and browse the project code on GitHub first.</p>
       <div class="contact-btns">
@@ -1102,6 +1500,234 @@ h2.sec-title{text-shadow:var(--title-shadow)}
     items.forEach(function(el){ io.observe(el); });
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- intro: start lights + counter ---------- */
+  var intro = document.getElementById('intro');
+  if(intro){
+    if(reduced){
+      intro.parentNode.removeChild(intro);
+    } else {
+      var lights = intro.querySelectorAll('.gantry i'),
+          count = document.getElementById('intro-count'),
+          fill = document.getElementById('intro-fill'),
+          skip = intro.querySelector('.intro-skip'),
+          done = false, start = null, DURATION = 1150;
+      document.documentElement.style.overflow = 'hidden';
+      function dismiss(){
+        if(done) return; done = true;
+        intro.classList.add('done');
+        document.documentElement.style.overflow = '';
+        setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); }, 650);
+      }
+      intro.addEventListener('click', dismiss);
+      setTimeout(dismiss, 2100); /* hard failsafe */
+      function frame(now){
+        if(done) return;
+        if(!start) start = now;
+        var t = Math.min(1, (now - start) / DURATION),
+            pct = Math.round(t * 100);
+        count.textContent = pct + '%';
+        fill.style.width = pct + '%';
+        lights.forEach(function(l, i){ if(t >= 0.08 + i * 0.15) l.classList.add('on'); });
+        if(t < 1){ requestAnimationFrame(frame); }
+        else {
+          lights.forEach(function(l){ l.classList.remove('on'); l.classList.add('go'); });
+          if(skip) skip.textContent = 'Lights out — and away we go';
+          setTimeout(dismiss, 240);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+
+  /* ---------- scroll: progress bar, circuit, telemetry HUD ---------- */
+  var bar = document.getElementById('race-progress'), hud = document.getElementById('hud'),
+      line = document.getElementById('circuit-line'),
+      dot = document.getElementById('circuit-dot'),
+      hudSpeed = document.getElementById('hud-speed'),
+      hudGear = document.getElementById('hud-gear'),
+      hudRpm = document.getElementById('hud-rpm'),
+      hudFill = document.getElementById('hud-rpmfill'),
+      hudSector = document.getElementById('hud-sector'),
+      trackLen = 0, lastY = window.scrollY || 0, speed = 0, shownSpeed = -1;
+  if(line && line.getTotalLength){
+    trackLen = line.getTotalLength();
+    line.style.strokeDasharray = trackLen;
+    line.style.strokeDashoffset = trackLen;
+  }
+  var sectors = [
+    ['contact', 'Pit stop'], ['experience', 'Final sector'],
+    ['skills', 'Sector 3'], ['testing', 'Sector 2'], ['projects', 'Sector 1']
+  ];
+  function onScroll(){
+    var y = window.scrollY || 0,
+        max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+        p = Math.min(1, Math.max(0, y / max));
+    if(bar) bar.style.width = (p * 100).toFixed(2) + '%';
+    if(hud) hud.classList.toggle('show', y > window.innerHeight * 0.72);
+    if(line && trackLen){
+      line.style.strokeDashoffset = (trackLen * (1 - p)).toFixed(1);
+      if(dot && line.getPointAtLength){
+        var pt = line.getPointAtLength(trackLen * p);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+      }
+    }
+    speed = Math.min(342, Math.max(speed, Math.abs(y - lastY) * 2.4));
+    lastY = y;
+    if(hudSector){
+      var label = 'Grid', probe = y + window.innerHeight * 0.4;
+      for(var i = 0; i < sectors.length; i++){
+        var el = document.getElementById(sectors[i][0]);
+        if(el && probe >= el.offsetTop){ label = sectors[i][1]; break; }
+      }
+      if(hudSector.textContent !== label) hudSector.textContent = label;
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if(hudSpeed){
+    setInterval(function(){
+      speed *= 0.82; if(speed < 0.6) speed = 0;
+      var s = Math.round(speed);
+      if(s === shownSpeed) return; shownSpeed = s;
+      hudSpeed.textContent = s;
+      hudGear.textContent = s === 0 ? 'N' : String(Math.min(8, 1 + Math.floor(s / 46)));
+      var rpm = Math.round(1200 + (s / 342) * 13800);
+      hudRpm.textContent = rpm.toLocaleString('en-IN') + ' RPM';
+      hudFill.style.width = Math.max(6, (rpm / 15000) * 100).toFixed(1) + '%';
+    }, 110);
+  }
+
+  /* ---------- hero canvas: speed lines + perspective track ---------- */
+  var canvas = document.getElementById('hero-canvas'),
+      hero = document.querySelector('.hero');
+  if(canvas && hero && canvas.getContext){
+    var ctx = canvas.getContext('2d'), W = 0, H = 0, particles = [], phase = 0,
+        vx = 0.62, targetVx = 0.62, running = false, rafId = null;
+    function resize(){
+      var r = hero.getBoundingClientRect(),
+          dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = W < 640 ? 34 : 68;
+      particles = [];
+      for(var i = 0; i < n; i++){
+        particles.push({
+          x: Math.random() * W, y: Math.random() * H * 0.82,
+          v: 260 + Math.random() * 620, len: 26 + Math.random() * 90,
+          red: Math.random() < 0.28, a: 0.12 + Math.random() * 0.4
+        });
+      }
+      if(reduced) draw(0);
+    }
+    function draw(dt){
+      ctx.clearRect(0, 0, W, H);
+      var horizon = H * 0.74, cx = W * vx;
+      /* converging track edges */
+      ctx.lineWidth = 2;
+      [-0.62, -0.2, 0.2, 0.62].forEach(function(off, i){
+        ctx.strokeStyle = i === 0 || i === 3 ? 'rgba(225,6,0,.4)' : 'rgba(255,255,255,.14)';
+        ctx.beginPath(); ctx.moveTo(cx, horizon); ctx.lineTo(cx + off * W, H + 10); ctx.stroke();
+      });
+      /* transverse lines rushing toward the viewer */
+      for(var i = 0; i < 12; i++){
+        var t = ((i / 12) + phase) % 1,
+            y = horizon + t * t * (H - horizon),
+            half = (0.05 + t * 0.62) * W;
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.04 + t * 0.2).toFixed(3) + ')';
+        ctx.lineWidth = 1 + t * 2;
+        ctx.beginPath(); ctx.moveTo(cx - half, y); ctx.lineTo(cx + half, y); ctx.stroke();
+        /* kerb blocks on both edges */
+        var kw = 6 + t * 30;
+        ctx.fillStyle = i % 2 ? 'rgba(245,247,250,.55)' : 'rgba(225,6,0,.75)';
+        ctx.fillRect(cx - half - kw, y - 2, kw, 3 + t * 5);
+        ctx.fillRect(cx + half, y - 2, kw, 3 + t * 5);
+      }
+      /* speed streaks */
+      particles.forEach(function(p){
+        p.x -= p.v * dt;
+        if(p.x + p.len < 0){ p.x = W + 40; p.y = Math.random() * H * 0.82; }
+        ctx.strokeStyle = p.red ? 'rgba(255,90,78,' + p.a + ')' : 'rgba(245,247,250,' + p.a + ')';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.len, p.y); ctx.stroke();
+      });
+    }
+    var lastT = 0;
+    function loop(now){
+      if(!running) return;
+      var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016); lastT = now;
+      phase = (phase + dt * 0.55) % 1;
+      vx += (targetVx - vx) * 0.06;
+      draw(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+    function setRunning(on){
+      if(reduced) return;
+      if(on && !running){ running = true; lastT = performance.now(); rafId = requestAnimationFrame(loop); }
+      if(!on && running){ running = false; if(rafId) cancelAnimationFrame(rafId); }
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ setRunning(en[0].isIntersecting && !document.hidden); })
+        .observe(hero);
+    } else { setRunning(true); }
+    document.addEventListener('visibilitychange', function(){ setRunning(!document.hidden); });
+    if(window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced){
+      hero.addEventListener('pointermove', function(e){
+        var r = hero.getBoundingClientRect();
+        targetVx = 0.62 + ((e.clientX - r.left) / r.width - 0.5) * 0.14;
+      });
+      hero.addEventListener('pointerleave', function(){ targetVx = 0.62; });
+    }
+  }
+
+  /* ---------- optional engine sound (off by default) ---------- */
+  var toggle = document.getElementById('sound-toggle'),
+      word = document.getElementById('sound-word'),
+      audioCtx = null, soundOn = false;
+  function rev(up){
+    if(!audioCtx) return;
+    var t = audioCtx.currentTime,
+        osc = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator(),
+        gain = audioCtx.createGain(), filter = audioCtx.createBiquadFilter();
+    osc.type = 'sawtooth'; osc2.type = 'square';
+    filter.type = 'lowpass'; filter.frequency.value = 950; filter.Q.value = 4;
+    var seq = up ? [58, 235, 118, 305, 92] : [180, 84, 52];
+    seq.forEach(function(f, i){
+      var at = t + i * (up ? 0.32 : 0.22);
+      osc.frequency.exponentialRampToValueAtTime(f, at + 0.2);
+      osc2.frequency.exponentialRampToValueAtTime(f * 1.5 + 3, at + 0.2);
+    });
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.11, t + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + (up ? 1.55 : 0.8));
+    osc.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc2.start(t);
+    osc.stop(t + 1.7); osc2.stop(t + 1.7);
+  }
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      soundOn = !soundOn;
+      toggle.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      if(word) word.textContent = soundOn ? 'Sound on' : 'Sound off';
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      rev(soundOn);
+    });
   }
 })();
 </script>
