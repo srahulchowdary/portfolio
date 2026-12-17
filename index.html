@@ -135,6 +135,10 @@ h2.sec-title{font-family:Sora,sans-serif;font-size:clamp(28px,4.4vw,38px);letter
 .repo-link svg{width:18px;height:18px}
 .repo-link:hover{filter:brightness(1.25)}
 @media(prefers-color-scheme:dark){.repo-link{background:var(--accent);color:var(--accent-ink)}}
+.repo-link.gh-btn{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(11,111,164,.32)}
+.repo-link.gh-btn:hover{filter:brightness(1.1)}
+.repo-link.gh-btn .gh-arrow{font-size:1.05em;line-height:1}
+@media(prefers-color-scheme:dark){.repo-link.gh-btn{box-shadow:0 8px 22px rgba(58,165,221,.28)}}
 .proj-foot .method{color:var(--faint);font-size:13.5px;font-family:"IBM Plex Mono",monospace}
 
 /* workflow strip */
@@ -371,7 +375,7 @@ footer a:hover{color:var(--ink)}
         </div>
 
         <div class="proj-foot">
-          <a class="repo-link" href="https://github.com/srahulchowdary/used-car-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View code &amp; dashboards</a>
+          <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/used-car-analysis" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           <span class="method">cleaning → SQL analysis → KPI design → Power BI → insights</span>
         </div>
       </div>
@@ -426,7 +430,7 @@ footer a:hover{color:var(--ink)}
         </div>
 
         <div class="proj-foot">
-          <a class="repo-link" href="https://github.com/srahulchowdary/ecommerce-sales-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View code &amp; dashboards</a>
+          <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/ecommerce-sales-analysis" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           <span class="method">cleaning → SQL KPIs → trend &amp; root-cause → Power BI</span>
         </div>
       </div>
@@ -480,7 +484,7 @@ footer a:hover{color:var(--ink)}
             <li>Test summary report with coverage and defect charts; cases are documented ready to execute.</li>
           </ul>
           <div class="test-foot">
-            <a class="repo-link" href="https://github.com/srahulchowdary/testing-projects/tree/main/01-manual-ecommerce-testing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View on GitHub</a>
+            <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/testing-projects/tree/main/01-manual-ecommerce-testing" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -515,7 +519,7 @@ footer a:hover{color:var(--ink)}
             <li>8 defect reports and 2 observations, each with request/response evidence.</li>
           </ul>
           <div class="test-foot">
-            <a class="repo-link" href="https://github.com/srahulchowdary/testing-projects/tree/main/02-manual-api-testing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View on GitHub</a>
+            <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/testing-projects/tree/main/02-manual-api-testing" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -548,7 +552,7 @@ footer a:hover{color:var(--ink)}
             <li>Run evidence and setup notes are in the project README, including exactly how the suite was executed.</li>
           </ul>
           <div class="test-foot">
-            <a class="repo-link" href="https://github.com/srahulchowdary/testing-projects/tree/main/03-automation-playwright-framework" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View on GitHub</a>
+            <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/testing-projects/tree/main/03-automation-playwright-framework" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -584,7 +588,7 @@ footer a:hover{color:var(--ink)}
             <li>Real data defects found: a track-temperature sensor dropout, <strong>i1_speed missing on 21.1% of laps</strong>, and null country codes.</li>
           </ul>
           <div class="test-foot">
-            <a class="repo-link" href="https://github.com/srahulchowdary/testing-projects/tree/main/04-f1-telemetry-data-testing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>View on GitHub</a>
+            <a class="repo-link gh-btn" href="https://github.com/srahulchowdary/testing-projects/tree/main/04-f1-telemetry-data-testing" target="_blank" rel="noopener">View this project on GitHub <span class="gh-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
