@@ -271,6 +271,199 @@ footer a:hover{color:var(--ink)}
   .test-body{padding:22px 20px 24px}
   .test-media img{height:190px}
 }
+
+/* ============================================================
+   3D depth layer — tilt, layered shadows, extruded edges,
+   floating hero geometry. Content and layout unchanged.
+   ============================================================ */
+:root{
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 1px rgba(14,42,63,.06),0 3px 0 rgba(14,42,63,.05),0 10px 22px -8px rgba(14,42,63,.16),0 28px 52px -22px rgba(14,42,63,.28);
+  --card-shadow-hover:inset 0 1px 0 rgba(255,255,255,.9),0 2px 2px rgba(14,42,63,.07),0 5px 0 rgba(14,42,63,.05),0 20px 36px -12px rgba(14,42,63,.22),0 44px 76px -28px rgba(14,42,63,.36);
+  --chip-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 var(--line2),0 6px 12px -6px rgba(14,42,63,.25);
+  --title-shadow:0 1px 0 rgba(255,255,255,.9),0 2px 0 rgba(14,42,63,.07),0 12px 26px rgba(14,42,63,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --card-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 1px rgba(0,0,0,.4),0 3px 0 rgba(0,0,0,.3),0 12px 26px -10px rgba(0,0,0,.55),0 30px 56px -24px rgba(0,0,0,.7);
+    --card-shadow-hover:inset 0 1px 0 rgba(255,255,255,.12),0 2px 2px rgba(0,0,0,.45),0 5px 0 rgba(0,0,0,.3),0 22px 40px -14px rgba(0,0,0,.65),0 48px 82px -30px rgba(0,0,0,.8);
+    --chip-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 rgba(0,0,0,.45),0 6px 12px -6px rgba(0,0,0,.6);
+    --title-shadow:0 1px 0 rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.55);
+  }
+}
+html,body{overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* nav — floating bar with a raised monogram tile */
+nav{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 32px -18px rgba(14,42,63,.4)}
+.monogram{background:linear-gradient(145deg,var(--navy2),var(--navy) 60%,#081c2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 rgba(8,28,44,.55),0 10px 18px -8px rgba(14,42,63,.6);transform:rotate(-3deg)}
+@media(prefers-color-scheme:dark){.monogram{background:linear-gradient(145deg,#5cb9e8,var(--accent) 60%,#1d7fb3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 0 rgba(10,60,90,.7),0 10px 18px -8px rgba(0,0,0,.7)}}
+.nav-links a{transition:transform .15s ease,background .15s ease,color .15s ease}
+.nav-links a:hover{transform:translateY(-1px);box-shadow:var(--chip-shadow)}
+
+/* buttons — physical depth, press down on click */
+.btn,.repo-link,.nav-cta,.hero-copy,.copy-btn{transition:transform .14s ease,box-shadow .14s ease,filter .14s ease,background .14s ease}
+.btn-solid{box-shadow:inset 0 1px 0 #fff,0 5px 0 #a9c4d4,0 16px 30px -10px rgba(0,0,0,.45)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 7px 0 #a9c4d4,0 22px 36px -12px rgba(0,0,0,.5)}
+.btn-solid:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #a9c4d4,0 8px 16px -8px rgba(0,0,0,.45)}
+.btn-ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 0 rgba(4,18,28,.55),0 16px 30px -12px rgba(0,0,0,.5)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 7px 0 rgba(4,18,28,.55),0 22px 36px -14px rgba(0,0,0,.55)}
+.btn-ghost:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 rgba(4,18,28,.55),0 8px 16px -8px rgba(0,0,0,.5)}
+.nav-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #07567e,0 12px 22px -10px rgba(11,111,164,.65)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #07567e,0 16px 26px -10px rgba(11,111,164,.7)}
+.nav-cta:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 #07567e,0 8px 14px -8px rgba(11,111,164,.6)}
+@media(prefers-color-scheme:dark){.nav-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 #145a80,0 12px 22px -10px rgba(58,165,221,.5)}.nav-cta:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #145a80,0 16px 26px -10px rgba(58,165,221,.55)}.nav-cta:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #145a80,0 8px 14px -8px rgba(58,165,221,.5)}}
+.hero-copy,.copy-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 rgba(4,18,28,.5),0 10px 20px -10px rgba(0,0,0,.5)}
+.hero-copy:hover,.copy-btn:hover{transform:translateY(-1px)}
+.hero-copy:active,.copy-btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 rgba(4,18,28,.5),0 6px 12px -8px rgba(0,0,0,.5)}
+.repo-link{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 0 #061c2c,0 16px 30px -12px rgba(14,42,63,.55)}
+.repo-link:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 0 #061c2c,0 22px 36px -14px rgba(14,42,63,.6)}
+.repo-link:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 0 #061c2c,0 8px 16px -8px rgba(14,42,63,.5)}
+.repo-link.gh-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 0 #07567e,0 16px 30px -10px rgba(11,111,164,.55)}
+.repo-link.gh-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 0 #07567e,0 22px 36px -12px rgba(11,111,164,.6)}
+.repo-link.gh-btn:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #07567e,0 8px 16px -8px rgba(11,111,164,.5)}
+@media(prefers-color-scheme:dark){
+  .repo-link{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 0 #145a80,0 16px 30px -12px rgba(0,0,0,.65)}
+  .repo-link:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 0 #145a80,0 22px 36px -14px rgba(0,0,0,.7)}
+  .repo-link:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #145a80,0 8px 16px -8px rgba(0,0,0,.6)}
+  .repo-link.gh-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #145a80,0 16px 30px -10px rgba(58,165,221,.45)}
+  .repo-link.gh-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 7px 0 #145a80,0 22px 36px -12px rgba(58,165,221,.5)}
+  .repo-link.gh-btn:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #145a80,0 8px 16px -8px rgba(58,165,221,.4)}
+}
+.shot-tabs button{box-shadow:var(--chip-shadow);transition:transform .14s ease,box-shadow .14s ease,background .14s ease,color .14s ease}
+.shot-tabs button:hover{transform:translateY(-1px)}
+.shot-tabs button:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(14,42,63,.18)}
+.shot-tabs button[aria-pressed="true"]{box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.6)}
+
+/* hero — perspective grid floor + floating geometry */
+.hero::before{content:"";position:absolute;left:-12%;right:-12%;bottom:-46%;height:72%;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(143,208,242,.16) 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(0deg,rgba(143,208,242,.16) 0 1px,transparent 1px 56px);
+  transform:perspective(720px) rotateX(63deg);transform-origin:50% 0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 34%,#000 82%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 34%,#000 82%,transparent)}
+.hero-scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-scene .px{position:absolute;will-change:transform}
+.px-cube{top:44px;right:37%}
+.px-bars{bottom:34px;right:3.5%}
+.px-ring{top:-64px;left:39%}
+.px-dots{bottom:30px;left:2.5%}
+.cube{width:56px;height:56px;position:relative;transform-style:preserve-3d;animation:cube-spin 22s linear infinite}
+.cube i{position:absolute;inset:0;background:rgba(58,165,221,.14);border:1px solid rgba(143,208,242,.55);box-shadow:inset 0 0 22px rgba(58,165,221,.18)}
+.cube i:nth-child(1){transform:rotateY(0deg) translateZ(28px)}
+.cube i:nth-child(2){transform:rotateY(90deg) translateZ(28px);background:rgba(14,124,114,.16);border-color:rgba(94,216,201,.5)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(28px)}
+.cube i:nth-child(4){transform:rotateY(270deg) translateZ(28px);background:rgba(14,124,114,.16);border-color:rgba(94,216,201,.5)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(28px);background:rgba(255,255,255,.12)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(28px)}
+@keyframes cube-spin{from{transform:rotateX(-18deg) rotateY(0deg)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.bars{display:flex;align-items:flex-end;gap:10px;animation:floaty 7s ease-in-out infinite alternate}
+.bars i{display:block;width:24px;border-radius:4px 4px 2px 2px;position:relative;
+  box-shadow:7px -7px 0 rgba(8,32,48,.55),14px 14px 24px rgba(0,0,0,.35)}
+.bars i::before{content:"";position:absolute;top:-7px;left:7px;width:100%;height:7px;background:rgba(255,255,255,.4);transform:skewX(-45deg);transform-origin:0 100%;border-radius:2px}
+.bars i:nth-child(1){height:38px;background:linear-gradient(180deg,#3aa5dd,#0b6fa4)}
+.bars i:nth-child(2){height:64px;background:linear-gradient(180deg,#3ec2b2,#0e7c72)}
+.bars i:nth-child(3){height:92px;background:linear-gradient(180deg,#f0b95a,#b97a12)}
+.ring{width:150px;height:150px;border-radius:50%;border:16px solid rgba(62,194,178,.22);
+  box-shadow:inset 0 0 0 1px rgba(143,208,242,.25),0 24px 40px rgba(0,0,0,.3);
+  transform:rotateX(66deg) rotateZ(-16deg);animation:floaty 9s ease-in-out infinite alternate}
+.dots{width:132px;height:88px;border-radius:14px;
+  background:radial-gradient(rgba(191,224,242,.5) 2.2px,transparent 2.6px) 0 0/18px 18px;
+  transform:perspective(600px) rotateY(24deg) rotateX(8deg);opacity:.55;animation:floaty 8s ease-in-out infinite alternate-reverse}
+@keyframes floaty{from{margin-top:0}to{margin-top:-14px}}
+h1{text-shadow:0 2px 0 rgba(4,18,28,.45),0 4px 0 rgba(4,18,28,.28),0 6px 0 rgba(4,18,28,.16),0 22px 42px rgba(0,0,0,.45)}
+.role{text-shadow:0 2px 0 rgba(4,18,28,.4),0 10px 24px rgba(0,0,0,.4)}
+.avail{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 rgba(4,18,28,.4),0 12px 24px -10px rgba(0,0,0,.5);background:rgba(255,255,255,.06)}
+.hero-tags span{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 rgba(4,18,28,.45),0 10px 18px -10px rgba(0,0,0,.55)}
+
+/* snapshot — raised glass panel, angled in space on desktop */
+.snapshot{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 55%,rgba(58,165,221,.1));
+  border-color:rgba(255,255,255,.3);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 rgba(4,18,28,.35),0 24px 44px -16px rgba(0,0,0,.55),0 48px 84px -32px rgba(0,0,0,.6)}
+.snapshot .num{text-shadow:0 2px 0 rgba(4,18,28,.4),0 10px 22px rgba(0,0,0,.4)}
+@media(min-width:901px){
+  .snapshot{transform:perspective(1050px) rotateY(-5deg) rotateX(2deg)}
+}
+
+/* section headings — raised number tile + layered title */
+.sec-num{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;
+  background:linear-gradient(145deg,var(--accent),#07567e);color:var(--accent-ink);font-size:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.22),0 4px 0 #05405e,0 14px 24px -10px rgba(11,111,164,.6);
+  transform:rotate(-3deg)}
+@media(prefers-color-scheme:dark){.sec-num{background:linear-gradient(145deg,#5cb9e8,var(--accent) 65%,#1d7fb3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2),0 4px 0 #0d4a6b,0 14px 24px -10px rgba(0,0,0,.7)}}
+h2.sec-title{text-shadow:var(--title-shadow)}
+.sec-head{align-items:center}
+
+/* cards — layered depth, glare that follows the pointer */
+.project,.test-card,.skill-card,.panel,.flow-step,.test-all{box-shadow:var(--card-shadow)}
+.skill-card,.panel,.flow-step,.test-all{position:relative}
+.project,.test-card,.skill-card,.panel,.flow-step,.test-all,.snapshot,.contact{--mx:50%;--my:50%}
+.project::after,.test-card::after,.skill-card::after,.panel::after,.flow-step::after,.test-all::after,.snapshot::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(560px circle at var(--mx) var(--my),rgba(255,255,255,.16),rgba(255,255,255,0) 46%)}
+@media(hover:hover) and (pointer:fine){
+  .project:hover::after,.test-card:hover::after,.skill-card:hover::after,.panel:hover::after,.flow-step:hover::after,.test-all:hover::after,.snapshot:hover::after{opacity:1}
+  .project:hover,.test-card:hover,.skill-card:hover,.panel:hover,.flow-step:hover,.test-all:hover{box-shadow:var(--card-shadow-hover)}
+}
+.tilt-live{transition:transform .18s ease-out,box-shadow .3s ease;will-change:transform}
+.project h3,.test-body h3,.skill-card h3,.exp-head h3{text-shadow:var(--title-shadow)}
+.proj-media figure::after,.test-media figure::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 -18px 28px -18px rgba(14,42,63,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.zoom-hint{z-index:2;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(4,18,28,.6),0 12px 22px -10px rgba(0,0,0,.6)}
+.flag,.tool,.chips span,.dates{box-shadow:var(--chip-shadow)}
+.kpis,.test-stats{box-shadow:inset 0 2px 6px rgba(14,42,63,.08),0 3px 0 rgba(14,42,63,.05)}
+.kpi,.test-stats div{background:linear-gradient(180deg,var(--surface),var(--surface2))}
+.kpi b,.test-stats b{text-shadow:0 1px 0 rgba(255,255,255,.8),0 6px 14px rgba(14,42,63,.18)}
+@media(prefers-color-scheme:dark){.kpi b,.test-stats b{text-shadow:0 1px 0 rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.5)}}
+.flow-step .n{display:inline-block;background:var(--accent-soft);padding:3px 9px;border-radius:7px;box-shadow:var(--chip-shadow)}
+.skill-ico{background:linear-gradient(145deg,var(--accent-soft),var(--surface2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 var(--line2),0 10px 18px -8px rgba(14,42,63,.35);
+  transition:transform .25s ease}
+@media(hover:hover) and (pointer:fine){.skill-card:hover .skill-ico{transform:rotate(-6deg) translateY(-2px)}}
+.test-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -22px 34px -22px rgba(0,0,0,.55)}
+.result-nums b{text-shadow:0 2px 0 rgba(4,18,28,.45),0 12px 24px rgba(0,0,0,.4)}
+.result-bar{box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.18)}
+.result-bar .rp{background:linear-gradient(180deg,#4ad98c,#22a85e)}
+.result-bar .rf{background:linear-gradient(180deg,#f5a94e,#d97c22)}
+.findings li::before,.exp-list li::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(14,42,63,.25),0 5px 9px -4px rgba(14,42,63,.45)}
+
+/* contact — deep panel with its own floating geometry */
+.contact{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 rgba(4,18,28,.4),0 30px 56px -20px rgba(14,42,63,.55),0 60px 110px -40px rgba(14,42,63,.6)}
+.contact h2{text-shadow:0 2px 0 rgba(4,18,28,.45),0 4px 0 rgba(4,18,28,.25),0 20px 40px rgba(0,0,0,.45)}
+.contact .hero-scene{z-index:0}
+.contact .px-cube{top:34px;right:4%}
+.contact .px-ring{top:auto;bottom:-86px;left:auto;right:16%}
+.copy-row code{box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.18)}
+
+/* reveal — rise into place with a slight 3D settle */
+.reveal{transform:perspective(1100px) translateY(24px) rotateX(3.5deg);transition:transform .6s cubic-bezier(.2,.7,.25,1)}
+.reveal.in{transform:none}
+.reveal.tilt-live{transition:transform .18s ease-out,box-shadow .3s ease}
+
+/* lightbox — image settles in from a slight tilt */
+.lightbox.open img{animation:lb-in .35s cubic-bezier(.2,.7,.25,1)}
+@keyframes lb-in{from{transform:perspective(1000px) rotateX(7deg) translateY(18px) scale(.97)}to{transform:none}}
+.lb-close{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 rgba(0,0,0,.55),0 14px 26px -10px rgba(0,0,0,.7)}
+.toast{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 rgba(4,18,28,.5),0 24px 44px -16px rgba(0,0,0,.55)}
+
+/* small screens — gentler static depth, shapes scaled back */
+@media(max-width:900px){
+  .px-cube{top:26px;right:4%;transform:scale(.72);transform-origin:top right}
+  .px-bars{bottom:20px;right:6%;opacity:.75}
+  .px-ring{left:auto;right:26%;top:-84px}
+  .px-dots{display:none}
+  .contact .px-cube{transform:scale(.7);transform-origin:top right}
+}
+@media(max-width:560px){
+  .px-bars{display:none}
+  .ring{width:110px;height:110px;border-width:12px}
+  .sec-num{min-width:38px;height:38px;font-size:13.5px;border-radius:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .snapshot{transform:none}
+  .reveal{transform:none}
+  .cube,.bars,.ring,.dots{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -290,6 +483,12 @@ footer a:hover{color:var(--ink)}
 </nav>
 
 <header class="hero" id="top">
+  <div class="hero-scene" aria-hidden="true">
+    <div class="px px-ring" data-depth="8"><div class="ring"></div></div>
+    <div class="px px-dots" data-depth="18"><div class="dots"></div></div>
+    <div class="px px-bars" data-depth="14"><div class="bars"><i></i><i></i><i></i></div></div>
+    <div class="px px-cube" data-depth="24"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
   <div class="wrap hero-in">
     <div>
       <span class="avail"><i aria-hidden="true"></i>Open to Data Analyst &amp; Data Quality / Testing roles</span>
@@ -693,6 +892,10 @@ footer a:hover{color:var(--ink)}
   <!-- ============ CONTACT ============ -->
   <section id="contact" style="padding-top:8px">
     <div class="contact reveal">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="px px-ring"><div class="ring"></div></div>
+        <div class="px px-cube"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
       <h2>Looking for a data analyst who checks the data before charting it?</h2>
       <p>I'm open to Data Analyst and Data Quality / Testing roles where SQL, Power BI, operational data and rigorous testing meet. The fastest way to reach me is email — or connect on LinkedIn and browse the project code on GitHub first.</p>
       <div class="contact-btns">
@@ -835,6 +1038,58 @@ footer a:hover{color:var(--ink)}
       });
     });
   });
+
+  /* 3D tilt + hero parallax — fine pointers only, never for
+     reduced-motion visitors; touch devices keep the static depth */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+      reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(finePointer && !reducedMotion){
+    document.querySelectorAll('.project,.test-card,.skill-card,.panel,.flow-step,.test-all,.snapshot,.contact').forEach(function(card){
+      var raf = null;
+      card.addEventListener('pointermove', function(e){
+        if(e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        var r = card.getBoundingClientRect(),
+            px = (e.clientX - r.left) / r.width,
+            py = (e.clientY - r.top) / r.height,
+            max = r.width > 700 ? 3 : 5.5;
+        card.classList.add('tilt-live');
+        if(raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function(){
+          card.style.transform = 'perspective(1150px) rotateX(' + ((0.5 - py) * max).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * max).toFixed(2) + 'deg) translateY(-4px)';
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        });
+      });
+      card.addEventListener('pointerleave', function(){
+        if(raf) cancelAnimationFrame(raf);
+        card.classList.remove('tilt-live');
+        card.style.transform = '';
+      });
+    });
+
+    var hero = document.querySelector('.hero'),
+        layers = hero ? hero.querySelectorAll('.hero-scene .px') : [],
+        heroRaf = null;
+    if(hero && layers.length){
+      hero.addEventListener('pointermove', function(e){
+        if(e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        var r = hero.getBoundingClientRect(),
+            dx = (e.clientX - r.left) / r.width - 0.5,
+            dy = (e.clientY - r.top) / r.height - 0.5;
+        if(heroRaf) cancelAnimationFrame(heroRaf);
+        heroRaf = requestAnimationFrame(function(){
+          layers.forEach(function(layer){
+            var d = parseFloat(layer.getAttribute('data-depth')) || 10;
+            layer.style.transform = 'translate3d(' + (dx * d).toFixed(1) + 'px,' + (dy * d).toFixed(1) + 'px,0)';
+          });
+        });
+      });
+      hero.addEventListener('pointerleave', function(){
+        if(heroRaf) cancelAnimationFrame(heroRaf);
+        layers.forEach(function(layer){ layer.style.transform = ''; });
+      });
+    }
+  }
 
   /* reveal on scroll */
   var items = document.querySelectorAll('.reveal');
